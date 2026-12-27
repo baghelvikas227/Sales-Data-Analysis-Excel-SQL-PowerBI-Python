@@ -1,0 +1,35 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("ecommerce_sales_analytics_5000.csv")
+print(df.head())
+print(df.shape)
+print(df.columns)
+print(df.isnull().sum())
+print(df["revenue"].sum())
+print(df["revenue"].mean())
+print(df["revenue"].max())
+print(df.groupby("product_category")["revenue"].sum())
+print(df.groupby("product_category")["revenue"].sum().sort_values(ascending=False))
+print(df.groupby("region")["revenue"].sum().sort_values(ascending=False))
+print(df["payment_method"].value_counts())
+df["order_date"] = pd.to_datetime(df["order_date"])
+df["month"] = df["order_date"].dt.month
+print(df.groupby("month")["revenue"].sum())
+
+category_revenue = df.groupby("product_category")["revenue"].sum()
+category_revenue.plot(kind="bar")
+plt.title("Category Wise Revenue")
+plt.xlabel("Category")
+plt.ylabel("Revenue")
+plt.savefig("category_chart.png")
+plt.show()
+
+category_revenue = df.groupby("month")["revenue"].sum()
+category_revenue.plot(kind="line")
+plt.title("monthly Revenue trend")
+plt.xlabel("Category")
+plt.ylabel("Revenue")
+plt.savefig("monthly_chart.png")
+plt.show()
+
+print(df.groupby("product_category")["customer_rating"].mean())
